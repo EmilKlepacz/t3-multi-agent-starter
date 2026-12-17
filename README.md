@@ -1,3 +1,6 @@
+[![T3 Code workflow](https://img.shields.io/badge/T3_Code-multi--agent-6544AA)](#how-a-task-reaches-review)
+[![Default agents: Codex and Claude](https://img.shields.io/badge/default_agents-Codex_%2B_Claude-40526B)](#configure-agentsjson)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB)](#try-the-example-in-this-starter)
 # T3 multi-agent starter
 
 Describe a change in Markdown and send one message in T3 Code. A coder
