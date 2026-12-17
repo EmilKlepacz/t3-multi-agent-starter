@@ -10,6 +10,8 @@ Copy only these files into the root of your Git repository, keeping their paths:
 
 ```text
 AGENTS.md
+TECH_STACK.md
+RULES.md
 agents.json
 scripts/task.py
 tasks/history/.gitkeep
@@ -17,6 +19,24 @@ tasks/history/.gitkeep
 
 If your project already has `AGENTS.md`, merge the workflow instructions
 into it. The empty `.gitkeep` keeps the required history directory in Git.
+
+### Define your project before the first task
+
+**Complete both files before running any task, including the example.**
+Replace each TODO with a project decision or `N/A` where it does not apply.
+
+- [TECH_STACK.md](TECH_STACK.md) describes the languages, versions, frameworks,
+  services and exact commands for building, running and testing the project.
+- [RULES.md](RULES.md) defines architecture boundaries, coding conventions,
+  security requirements, required tests and the definition of done.
+
+For example, put the command `python3 -B -m unittest discover -s scripts`
+in the tech stack and the rule “Every bug fix must include a regression
+test” in the engineering rules if those choices fit your project.
+
+The coordinator checks both documents before delegation. The coder follows
+them and the reviewer uses them to assess the proposed PR. Keep both
+files up to date as the project evolves.
 
 [Create your first task](#add-a-task) under `tasks/` using the template
 in this starter as a reference. Commit the files and task before using
@@ -37,6 +57,15 @@ The [example task](tasks/TASK_FEATURE_TEST1.MD) adds a Python greeting
 script. Expect a PR from `feature/test1` to the default branch containing
 the script and the task move into `tasks/history/`. In worktree mode the
 original checkout still shows the pending task until you pull the merge.
+
+## What the reviewer checks
+
+The reviewer acts as a senior developer reviewing a proposed PR. Each round
+checks the entire change against the brief and project rules, including
+failure cases, regressions and test coverage. Blocking findings identify
+the affected lines, impact and a way to reproduce or test the issue.
+Optional suggestions do not trigger another round. Missing prerequisites
+produce a blocked verdict and leave the task pending.
 
 ## How a task reaches review
 
