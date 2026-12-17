@@ -1,0 +1,12 @@
+{
+  "coder": {
+    "providerInstanceId": "codex",
+    "model": "gpt-6.2-astra"
+  },
+  "reviewer": {
+    "providerInstanceId": "claudeAgent",
+    "model": "claude-opus-5-5"
+  },
+  "maxIterations": 3,
+  "workspace": "worktree"
+}
